@@ -1,0 +1,68 @@
+practical 5 
+Chatbot 
+
+def travel_chatbot():
+    print("Welcome to Travel Chatbot System")
+    print("Answer some questions to get travel suggestion\n")
+
+    # User inputs
+    days = int(input("How many days do you have for travel? "))
+    season = input("Preferred season (summer/winter/monsoon): ").lower()
+
+    beach = input("Do you like beaches? (yes/no): ").lower()
+    adventure = input("Do you like adventure? (yes/no): ").lower()
+    cold = input("Do you prefer cold weather? (yes/no): ").lower()
+    nature = input("Do you like nature and mountains? (yes/no): ").lower()
+
+    # Decision logic
+    if days <= 5:
+        if season == "summer":
+            if beach == "yes":
+                print("Suggestion: Visit Goa")
+            elif adventure == "yes":
+                print("Suggestion: Visit Manali or Shimla")
+            else:
+                print("Suggestion: Visit Jaipur or Delhi")
+
+        elif season == "winter":
+            if cold == "yes":
+                print("Suggestion: Visit Kashmir")
+            else:
+                print("Suggestion: Visit Rajasthan")
+
+        elif season == "monsoon":
+            print("Suggestion: Visit Kerala")
+
+    elif 6 <= days <= 10:
+        if season == "summer":
+            if beach == "yes":
+                print("Suggestion: Visit Maldives")
+            elif adventure == "yes":
+                print("Suggestion: Go for Himalayan trekking")
+            elif nature == "yes":
+                print("Suggestion: Visit New Zealand")
+
+        elif season == "winter":
+            if cold == "yes":
+                print("Suggestion: Visit Switzerland")
+            else:
+                print("Suggestion: Visit Bali")
+
+        elif season == "monsoon":
+            print("Suggestion: Visit Western Ghats")
+
+    elif days > 10:
+        if season == "summer":
+            print("Suggestion: Plan a Europe trip")
+        elif season == "winter":
+            print("Suggestion: Visit Swiss Alps")
+        elif season == "monsoon":
+            print("Suggestion: Visit North-East India")
+
+    else:
+        print("No suitable suggestion found")
+
+    print("\nThank you for using Travel Chatbot")
+
+# Run program
+travel_chatbot()

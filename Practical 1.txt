@@ -1,0 +1,46 @@
+Practical 1
+BFS AND DFS
+
+# BFS
+graph = {
+    'A': ['B','C'],
+    'B': ['D','E'],
+    'C': ['F'],
+    'D': [],
+    'E': ['F'],
+    'F': []
+}
+
+def bfs(graph, start):
+    visited = []
+    queue = [start]
+
+    visited.append(start)
+
+    while queue:
+        node = queue.pop(0)
+        print(node, end=" ")
+
+        for neighbour in graph[node]:
+            if neighbour not in visited:
+                visited.append(neighbour)
+                queue.append(neighbour)
+
+print("BFS:")
+bfs(graph, 'A')
+
+
+# DFS
+def dfs(graph, node, visited=None):
+    if visited is None:
+        visited = set()
+
+    if node not in visited:
+        print(node, end=" ")
+        visited.add(node)
+
+        for neighbour in graph[node]:
+            dfs(graph, neighbour, visited)
+
+print("\nDFS:")
+dfs(graph, 'A')

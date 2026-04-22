@@ -1,0 +1,56 @@
+Practical 2 
+A* algorithm 
+
+class Graph:
+    def __init__(self, graph):
+        self.graph = graph
+
+    def heuristic(self, n):
+        H = {'A':1, 'B':1, 'C':1, 'D':1}
+        return H[n]
+
+    def a_star(self, start, goal):
+        open_set = {start}
+        closed_set = set()
+
+        g = {start: 0}
+        parent = {start: start}
+
+        while open_set:
+            n = min(open_set, key=lambda x: g[x] + self.heuristic(x))
+
+            if n == goal:
+                path = []
+                while parent[n] != n:
+                    path.append(n)
+                    n = parent[n]
+                path.append(start)
+                path.reverse()
+                print("Path:", path)
+                return
+
+            for (m, cost) in self.graph[n]:
+                if m not in open_set and m not in closed_set:
+                    open_set.add(m)
+                    parent[m] = n
+                    g[m] = g[n] + cost
+
+                elif g[m] > g[n] + cost:
+                    g[m] = g[n] + cost
+                    parent[m] = n
+
+            open_set.remove(n)
+            closed_set.add(n)
+
+        print("No path found")
+
+
+graph = {
+    'A': [('B',1), ('C',3), ('D',7)],
+    'B': [('D',5)],
+    'C': [('D',12)],
+    'D': []
+}
+
+g = Graph(graph)
+g.a_star('A', 'D')

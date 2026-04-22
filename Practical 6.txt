@@ -1,0 +1,62 @@
+Practical 6 
+Expert system 
+
+def travel_expert_system():
+    print("Welcome to the Travel Expert System!")
+
+    days = int(input("Days for travel: "))
+    season = input("Season (summer/winter/monsoon): ").lower()
+
+    beach = input("Like beaches? (yes/no): ").lower()
+    adventure = input("Adventure trip? (yes/no): ").lower()
+    cold = input("Prefer cold weather? (yes/no): ").lower()
+    nature = input("Like nature/mountains? (yes/no): ").lower()
+
+    if days <= 5:
+        if season == "summer":
+            if beach == "yes":
+                print("Goa is best for you!")
+            elif adventure == "yes":
+                print("Visit Manali or Shimla!")
+            else:
+                print("Visit Jaipur or Delhi!")
+
+        elif season == "winter":
+            if cold == "yes":
+                print("Visit Kashmir!")
+            else:
+                print("Visit Rajasthan!")
+
+        elif season == "monsoon":
+            print("Visit Kerala!")
+
+    elif 6 <= days <= 10:
+        if season == "summer":
+            if beach == "yes":
+                print("Visit Maldives!")
+            elif adventure == "yes":
+                print("Try trekking in Himalayas!")
+            elif nature == "yes":
+                print("Visit New Zealand!")
+
+        elif season == "winter":
+            if cold == "yes":
+                print("Visit Switzerland!")
+            else:
+                print("Visit Bali!")
+
+        elif season == "monsoon":
+            print("Visit Western Ghats!")
+
+    elif days > 10:
+        if season == "summer":
+            print("Plan Europe trip!")
+        elif season == "winter":
+            print("Visit Swiss Alps!")
+        elif season == "monsoon":
+            print("Visit North-East India!")
+
+    print("Thank you!")
+
+# Run
+travel_expert_system()
